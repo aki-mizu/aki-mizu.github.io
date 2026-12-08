@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="Current Events" />
+    <meta name="apple-itunes-app" content="app-id=6818496740" />
     <link rel="icon" type="image/x-icon" href="/logo32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/logo16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/logo32.png" />
@@ -28,6 +29,18 @@
         }
       })();
 
+      // Set the article argument during page load for direct magazine links.
+      (function() {
+        const params = new URLSearchParams(window.location.search);
+        const chapterPath = params.get('chapter-path');
+        const issue = params.get('issue')?.trim();
+        if (chapterPath?.trim() && issue) {
+          const banner = document.querySelector('meta[name="apple-itunes-app"]');
+          const articleUrl = `https://portal.103100.xyz/magazine/article?chapter-path=${encodeURIComponent(chapterPath)}&issue=${encodeURIComponent(issue)}`;
+          banner.content += `, app-argument=${articleUrl}`;
+        }
+      })();
+
       // Register service worker
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -41,11 +54,11 @@
         });
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-CxVUMzWn.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-WOtbfb8-.css">
+    <script type="module" crossorigin src="/assets/index-Ct6kxYAj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B1Mkm_kY.css">
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
   </body>
-</html> 
+</html>
